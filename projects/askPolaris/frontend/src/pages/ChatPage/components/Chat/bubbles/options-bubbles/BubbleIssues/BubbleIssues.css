@@ -1,0 +1,287 @@
+/* Bubble Contents */
+.bubble_content {
+    position: relative;
+    width: 100%;
+    min-width: 345px;
+    max-width: 800px;
+    max-height: 9.75rem;
+    display: flex;
+    padding: var(--padding-m, 1rem) 0rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    overflow: auto;
+
+    user-select: none; /* Prevent text selection */
+    -webkit-user-select: none; /* Safari/Chrome */
+    -ms-user-select: none; /* IE/Edge */
+    -moz-user-select: none; /* Firefox */
+}
+
+.bubble_content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Button Containers */
+.bubble-button-container {
+    position: relative;
+    display: flex;
+}
+
+/* Buttons Styling */
+.bubble-button-container > .button-base {
+    display: flex;
+    height: 7.5rem;
+    width: 7.5rem;
+    padding: var(--padding-xs, 0.5rem);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--padding-s, 0.75rem);
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.bubble-button-container > .button-base:focus {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+
+    /* Focus state - light */
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+/* Google Icon */
+.bubble-material-symbol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+/* Logo Image Container */
+.bubble-button-logo-container {
+    position: relative;
+}
+
+/* Bubble Button Description */
+.bubble-button-description {
+    /* label/medium */
+    font-family: var(--font-primary, 'roboto flex');
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 18px */
+    letter-spacing: 0.5px;
+}
+
+/* Bubble Green Check on Focus */
+.bubble-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.button-base:focus ~ .bubble-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Selected state styling */
+.bubble-button-container.selected .bubble-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bubble-button-container.selected > .button-base {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+    box-shadow: 0px 0px 0px 2px var(--background-default, #FFF), 0px 0px 0px 6px var(--focus-default, #0E4C87);
+}
+
+/* Bubble Drop Down */
+.custom-dropdown {
+    position: relative;
+    display: flex;
+    max-width: 25.125rem;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: var(--padding-xs, 0.5rem);
+    align-self: stretch;
+
+    border-radius: var(--radius-m, 0.5rem);
+    border: 1px solid var(--border-default, #8c8e8f);
+}
+
+.custom-dropdown button {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0.5rem;
+    padding: 0rem var(--padding-xs, 0.5rem) 0rem var(--padding-m, 1rem);
+    border-radius: var(--radius-m, 0.5rem);
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-default);
+}
+
+.dropdown-material-symbol {
+    padding-right: 5px;
+}
+
+/* Bubble Drop Down Menu List*/
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 26rem;
+    padding: var(--padding-m, 1rem);
+    background: var(--background-default);
+    border: 1px solid #ccc;
+    border-radius: var(--radius-m, 0.5rem);
+    margin-top: 0.25rem;
+    z-index: 10;
+    overflow-y: auto;
+
+    /* elevation 200 */
+    box-shadow: 0px 4px 12px 0px
+        var(--ads-surface-elevation-16, rgba(30, 30, 31, 0.16));
+}
+
+.dropdown-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.dropdown-menu li {
+    display: flex;
+    padding: var(--padding-s, 0.75rem);
+    align-items: flex-start;
+    gap: var(--padding-xs, 0.5rem);
+    align-self: stretch;
+    cursor: pointer;
+    list-style: none;
+    color: var(--text-default);
+}
+
+.dropdown-menu li:hover {
+    background: var(--neutral-subtle-hover, #cdd0d1);
+}
+
+/* Disabled state styling */
+.bubble-button-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.bubble-button-container.disabled > .button-base {
+    cursor: not-allowed;
+}
+
+.bubble-button-container.disabled.selected > .button-base {
+    box-shadow: none;
+}
+
+.custom-dropdown.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.custom-dropdown.disabled button {
+    cursor: not-allowed;
+}
+
+.bubble-button-chip-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.bubble-button-chip-container.disabled .chip-wrapper {
+    opacity: 1 !important;
+    background: transparent !important;
+}
+
+/* Chat disabled state - no visual changes, just interaction blocking */
+.bubble-button-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.bubble-button-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-m, 0.5rem);
+    z-index: 1;
+}
+
+.custom-dropdown button.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.custom-dropdown button.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-m, 0.5rem);
+    z-index: 1;
+}
+
+.bubble-button-chip-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.bubble-button-chip-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-pill, 62.5rem);
+    z-index: 1;
+}

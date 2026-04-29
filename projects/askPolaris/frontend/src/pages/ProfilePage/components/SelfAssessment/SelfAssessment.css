@@ -1,0 +1,46 @@
+.self-assessment {
+    /* Add any specific styles for this component here */
+}
+
+.self-assessment-container {
+    padding: 1.5rem;
+    background-color: var(--background-default);
+    border-radius: 8px;
+}
+
+.self-assessment-container .title-large {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-default);
+}
+
+.assessment-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.assessment-item {
+    background-color: var(--neutral-subtle-default);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-weak);
+}
+
+.assessment-question {
+    font-weight: 600;
+    color: var(--text-default);
+    margin: 0 0 0.5rem 0;
+}
+
+.assessment-answer {
+    color: var(--text-weak);
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .assessment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

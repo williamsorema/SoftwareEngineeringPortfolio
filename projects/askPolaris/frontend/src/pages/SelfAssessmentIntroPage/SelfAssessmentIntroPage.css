@@ -1,0 +1,285 @@
+/* SelfAssessmentIntroPage.css */
+
+.self-assessment-intro-container {
+    display: flex;
+    flex-direction: column;
+    /* Stack title and then the two-column content */
+    align-items: center;
+    justify-content: center;
+    /* Added for vertical centering of the whole block */
+    /* Center the whole block on the page */
+    min-height: 100vh;
+    background-color: #ffffff;
+    padding: 3rem 2rem;
+    /* More top/bottom padding */
+    box-sizing: border-box;
+}
+
+/* Main Title - now a direct child of the container */
+.intro-main-title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #003A6C;
+    margin-bottom: 2.5rem;
+    /* Space between title and the two-column content */
+    line-height: 1.2;
+    text-align: left;
+    /* Text itself is left-aligned */
+    white-space: nowrap;
+    width: 100%;
+    /* Allow it to span width */
+    max-width: 1100px;
+    /* Match max-width of content below for alignment */
+}
+
+.intro-main-content {
+    /* This is the container for the two columns */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    gap: 3rem;
+}
+
+.intro-left-column {
+    /* Contains only the graphic now */
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    /* Center graphic if column is wider */
+    align-items: center;
+    max-width: 450px;
+}
+
+.intro-graphic {
+    width: 100%;
+    max-width: 400px;
+    /* Slightly smaller than column to give some space */
+    height: auto;
+    object-fit: contain;
+}
+
+.intro-right-column {
+    /* Wider text content column */
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 550px;
+    /* Increased max-width */
+    /* padding: 1rem 0; */
+    /* Reset padding, let content define it or add specific */
+}
+
+/* Subtitle, description, time-commitment, button styles remain largely the same for desktop */
+.intro-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: left;
+    white-space: normal;
+}
+
+.intro-description {
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.intro-time-commitment {
+    font-size: 0.9rem;
+    color: #555555;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-align: left;
+}
+
+.btn-lets-get-started {
+    background-color: #0A2840;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.btn-lets-get-started:hover {
+    background-color: #003A6C;
+}
+
+.btn-lets-get-started .arrow {
+    margin-left: 0.75rem;
+    font-size: 1.2rem;
+}
+
+/* Remove old styles if they are no longer needed */
+/* .self-assessment-intro-page, .intro-header, .intro-content, .start-assessment-btn, .intro-footer can be removed if not used by other components */
+
+/* --- Tablet View --- */
+@media (max-width: 1024px) {
+    .intro-main-title {
+        white-space: normal;
+        /* Allow title to wrap */
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+        max-width: 90%;
+        /* Allow title to be a bit more contained */
+        text-align: left;
+        /* Center title text on tablet when it wraps */
+    }
+
+    .intro-main-content {
+        gap: 1.5rem;
+        max-width: 960px;
+        align-items: flex-start;
+        /* Ensure top alignment for tablet columns */
+    }
+
+    .intro-left-column {
+        flex: 1;
+        max-width: 40%;
+        justify-content: center;
+        /* Keep graphic centered */
+    }
+
+    .intro-graphic {
+        max-width: 340px;
+    }
+
+    .intro-right-column {
+        flex: 1.5;
+        /* Give more space to text on tablet */
+        max-width: 60%;
+        padding-top: 0;
+    }
+
+    /* Paragraph font sizes are inherited from desktop and remain 1rem / 0.9rem */
+}
+
+/* --- Mobile View --- */
+@media (max-width: 767px) {
+    .self-assessment-intro-container {
+        padding: 2rem 1rem;
+        /* Adjust padding for mobile */
+    }
+
+    .intro-main-title {
+        text-align: left;
+        /* Title back to left-aligned as per earlier request */
+        font-size: 2.0rem;
+        margin-bottom: 1.5rem;
+        max-width: 100%;
+        /* Full width within its centered parent column */
+        white-space: normal;
+        /* Ensure it wraps */
+    }
+
+    .intro-main-content {
+        flex-direction: column;
+        align-items: center;
+        /* Center stacked columns */
+        gap: 0;
+        /* No gap between stacked columns, manage with margins */
+        padding: 0;
+        /* Reset padding */
+    }
+
+    .intro-left-column,
+    /* Graphic column */
+    .intro-right-column {
+        /* Text column */
+        max-width: 100%;
+        align-items: flex-start;
+        /* All content within columns left-aligned */
+        width: 100%;
+        flex: none;
+        /* Reset flex for stacking */
+    }
+
+    .intro-left-column {
+        align-items: center;
+        /* Center graphic within its block */
+        margin-bottom: 1.5rem;
+    }
+
+    .intro-graphic {
+        max-width: 300px;
+        /* margin-top: 0; /* Removed */
+        /* margin-bottom: 1.5rem; */
+        /* Handled by left-column margin */
+        align-self: center;
+        /* Center graphic */
+    }
+
+    .intro-right-column {
+        padding-top: 0;
+    }
+
+    .intro-subtitle {
+        /* Inherits text-align: left, justify-content: flex-start from parent */
+        font-size: 1.5rem;
+        /* Slightly smaller */
+        /* width: 100%; /* Already full */
+    }
+
+    .intro-description,
+    .intro-time-commitment {
+        /* Inherits text-align: left */
+        /* Font sizes 1rem/0.9rem inherited & maintained */
+        /* max-width: 100%; /* Already full */
+    }
+
+    .intro-time-commitment {
+        /* justify-content: flex-start; /* Inherited */
+        /* display: flex;  /* Inherited */
+        /* align-items: center; /* Inherited */
+        /* gap: 0.3rem; /* Inherited */
+        margin-bottom: 2rem;
+        /* Restore consistent margin */
+    }
+
+    .btn-lets-get-started {
+        max-width: 100%;
+        /* Button full width of its column */
+        align-self: stretch;
+        /* Make button stretch */
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-main-title {
+        font-size: 1.8rem;
+    }
+
+    .intro-graphic {
+        max-width: 280px;
+    }
+
+    .intro-subtitle {
+        font-size: 1.4rem;
+    }
+
+    /* Paragraph font sizes are inherited */
+    .btn-lets-get-started {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}

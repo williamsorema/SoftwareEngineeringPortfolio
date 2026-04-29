@@ -1,0 +1,94 @@
+@import './colors.css';
+@import './elevation.css';
+@import './sizing.css';
+@import './typography.css';
+@import './transitions.css';
+@import './filter.css';
+@import './common/bubble.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.hide-scroll {
+	-ms-overflow-style: none;
+	/* Internet Explorer 10+ */
+	scrollbar-width: none;
+
+	/* Firefox */
+	&::-webkit-scrollbar {
+		display: none;
+		/* Safari and Chrome */
+	}
+}
+
+img {
+	display: block;
+}
+
+body {
+	min-height: 100vh;
+	width: 100%;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-family: var(--font-primary);
+}
+
+html,
+body,
+main {}
+
+a:visited,
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Dark mode styles using variables from colors.css */
+html.dark body {
+	background-color: var(--background-default);
+	color: var(--text-default);
+}
+
+html.dark a {
+	color: var(--secondary-default);
+	/* Using a secondary color for links in dark mode */
+}
+
+/* Ensure Navrail specific styles are also considered for dark mode */
+html.dark .navrail {
+	background-color: var(--navigation-background);
+}
+
+/* Add more specific overrides as needed using variables from colors.css */
+
+html.dark .chat-chatbox-input-field {
+	background-color: var(--neutral-subtle-default);
+	color: var(--text-default);
+	border: 1px solid var(--border-default);
+}
+
+html.dark .chat-user-bubble,
+html.dark .chat-askpolaris-bubble,
+html.dark .vpn-type-bubble,
+html.dark .network-type-bubble,
+html.dark .issue-type-bubble,
+html.dark .device-type-bubble,
+html.dark .chat-conversation-bubble-polaris,
+html.dark .user-chat-entry-bubble {
+	border: 1px solid var(--border-default);
+}
+
+html.dark .chat-chatbox-secondary-actions-icons,
+html.dark .navbar-askpolaris,
+html.dark .chat-user-options-icons,
+html.dark .chat-askpolaris-options-icons-regenerate,
+html.dark .chat-askpolaris-options-icons {
+	filter: brightness(0) invert(1);
+	/* Makes the icon appear white */
+}

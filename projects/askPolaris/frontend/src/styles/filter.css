@@ -1,0 +1,7 @@
+.blur-100 {
+    backdrop-filter: blur(12px);
+}
+
+.blur-200 {
+    backdrop-filter: blur(16px);
+}

@@ -1,0 +1,13 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "name": "azqueue",
+      "type": "queueTrigger",
+      "direction": "in",
+      "queueName": "chat-process",
+      "connection": "jopaml6129815934_STORAGE",
+      "dataType": "string"
+    }
+  ]
+}

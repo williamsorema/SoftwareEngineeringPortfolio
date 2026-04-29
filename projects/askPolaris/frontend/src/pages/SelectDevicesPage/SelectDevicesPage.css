@@ -1,0 +1,319 @@
+/* SelectDevicesPage.css */
+body {
+    margin: 0;
+    font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+        Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #ffffff;
+    /* White background for this page */
+    color: #333;
+}
+
+.select-devices-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-bottom: 100px;
+    /* Added to prevent overlap with fixed footer */
+}
+
+.select-devices-container {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.page-title,
+.page-subtitle {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-title {
+    font-size: 2rem;
+    /* Matches image */
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 0.75rem;
+}
+
+.page-subtitle {
+    font-size: 1.5rem;
+    /* Matches image */
+    color: #000000;
+    margin: 0 auto 2.5rem auto;
+    /* Center subtitle block */
+}
+
+/* Tab styling */
+.device-tabs {
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Universal styling for tab items */
+.device-tabs [role='tab'] {
+    /* Set color for INACTIVE tab's 1px border (drawn by web component) */
+    --border-weak: #bdbdbd !important;
+    /* Darker light gray for inactive tabs */
+    /* Make web component's ACTIVE tab 3px border transparent, so our custom one can take over */
+    --outline-text-border-and-text: transparent !important;
+
+    background-color: transparent !important;
+    color: #6b7280 !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    padding: 0.75rem 1rem !important;
+    margin: 0 0.5rem !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease !important;
+    white-space: nowrap !important;
+    position: relative !important;
+    text-transform: none !important;
+    z-index: 1;
+    border-bottom: none !important;
+}
+
+.device-tabs [role='tab']:hover {
+    color: #000000 !important;
+}
+
+.device-tabs [role='tab'][aria-selected='true'] {
+    color: #000000 !important;
+    font-weight: 600 !important;
+    /* Explicitly define the 2px black border for active tab */
+    margin-bottom: -6px !important;
+    margin-left: -4px !important;
+    margin-right: -4px !important;
+    border-bottom: 2px solid #000000 !important;
+    /* Ensure no other borders are accidentally inherited or applied */
+    border-left: none !important;
+    border-right: none !important;
+    /* Black 2px underline for active tab */
+    box-shadow: none !important;
+}
+
+.select-devices-main {
+    flex-grow: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 3rem 1rem 0 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.device-tabs-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    width: 100%;
+}
+
+.device-card {
+    background-color: white;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    min-width: 240px;
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.device-card:hover {
+    border-color: #dae0e5;
+}
+
+.device-card.selected {
+    background-color: #f0f0f0;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.selected-indicator {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2e9949;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+.selected-indicator svg {
+    width: 100%;
+    height: 100%;
+}
+
+.device-image-placeholder {
+    width: 100%;
+    height: 120px;
+    /* Fixed height for image area */
+    background-color: transparent;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    position: relative;
+}
+
+.device-image-placeholder span {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Actual image styling if you add them */
+.device-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.device-info {
+    line-height: 1.3;
+}
+
+.device-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+    margin: 0;
+}
+
+.device-type {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #555;
+}
+
+.device-model {
+    font-size: 0.9rem;
+    color: #000000;
+    margin: 0.2rem;
+}
+
+/* Footer Buttons - Similar to ProfileSetupPage */
+.select-devices-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 2rem;
+    border-top: 1px solid var(--ui-deep-space-blue-100, #e6f0f7);
+    gap: 1rem;
+    background-color: #ffffff;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.select-devices-footer .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    min-width: 320px;
+}
+
+.select-devices-footer .btn-primary.next-step-btn {
+    background-color: var(--ui-deep-space-blue-800, #003a6c);
+    color: white;
+    border: 1px solid var(--ui-deep-space-blue-800, #003a6c);
+}
+
+.select-devices-footer .btn-primary.next-step-btn:hover {
+    background-color: #002c52;
+    /* Darker shade */
+    border-color: #002c52;
+}
+
+.select-devices-footer .btn-secondary.cancel-btn-profile {
+    background-color: white;
+    color: #333;
+    border: 1px solid #333;
+}
+
+.select-devices-footer .btn-secondary.cancel-btn-profile:hover {
+    background-color: #e2e6ea;
+    border-color: #dae0e5;
+}
+
+.validation-error {
+    color: #c53030;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.device-card .device-image-placeholder {
+    width: 100%;
+    height: 120px;
+    /* Fixed height for image area */
+    background-color: transparent;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    position: relative;
+}
+
+.device-card .device-image-placeholder span {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Actual image styling if you add them */
+.device-card .device-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

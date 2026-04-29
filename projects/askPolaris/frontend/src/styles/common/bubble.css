@@ -1,0 +1,41 @@
+/* Bubble Style */
+.bubble-ai {
+    display: flex;
+    min-width: 435px;
+    max-width: 800px;
+    padding: var(--padding-m, 1rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem;
+    border: 1px solid var(--border-weak, #CDD0D1);
+    background: var(--ai-bubble-background);
+}
+
+.bubble-user {
+    display: flex;
+    min-width: 345px;
+    max-width: 800px;
+    padding: var(--padding-m, 1rem);
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem var(--radius-l, 1rem);
+    background: var(--neutral-subtle-default, #EBEEF0);
+}
+
+/* Chip Button */
+.bubble-button-chip-container > .chip-wrapper {
+    display: flex;
+    height: 2rem;
+    padding: var(--padding-2xs, 0.25rem) var(--padding-s, 0.75rem);
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8C8E8F);
+}

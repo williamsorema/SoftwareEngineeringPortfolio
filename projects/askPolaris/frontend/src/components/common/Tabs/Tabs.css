@@ -1,0 +1,31 @@
+.custom-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--ads-color-border-primary-default);
+}
+
+.custom-tab {
+    width: 198px;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background-color: var(--neutral-subtle-default);
+    border: none;
+    color: var(--ads-color-text-secondary-default);
+    font-size: var(--ads-font-size-body-large);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    /* Aligns with the container's border */
+}
+
+.custom-tab:hover {
+    color: var(--ads-color-text-primary-default);
+}
+
+.custom-tab:focus {
+    background-color: var(--neutral-subtle-pressed);
+}
+
+.custom-tab.active {
+    color: var(--ads-color-text-primary-default);
+    border-bottom-color: var(--ads-color-border-interactive-default);
+    font-weight: bold;
+}

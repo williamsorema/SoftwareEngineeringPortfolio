@@ -1,0 +1,509 @@
+/*Bubble Contents*/
+.device-type-bubble-content-selection {
+    display: flex;
+    padding: var(--padding-m, 1rem) 0rem;
+    align-items: center;
+    gap: var(--padding-l, 1.5rem);
+
+    justify-content: center;
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/*Button Containers*/
+.device-type-bubble-content-selection-button-container {
+    position: relative;
+    display: flex;
+}
+
+/*Buttons Styling*/
+.device-type-bubble-content-selection-button-container > .button-base {
+    width: 154px;
+    height: 229px;
+
+    display: flex;
+    padding: var(--padding-s, 0.75rem);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--padding-s, 0.75rem);
+    border-radius: var(--radius-m, 0.5rem);
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.device-type-bubble-content-selection-button-container > .button-base:focus {
+    background: var(--neutral-subtle-pressed, #acafb0);
+
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+
+    /* Focus state - light */
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+.device-type-bubble-content-selection-icon-container {
+    width: 8.125rem;
+    height: 8.125rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.device-type-bubble-content-selection-icon {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.device-type-bubble-content-selection-title {
+    font-family: var(--font-primary, "Roboto Flex");
+    font-size: 12px; 
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 18px */
+    letter-spacing: 0.5px;
+    color: var(--text-default);
+}
+
+.device-type-bubble-content-selection-body {
+    font-family: var(--font-primary, "Roboto Flex");
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 15px */
+    letter-spacing: 0.5px;
+    color: var(--text-weak);
+}
+
+.device-type-bubble-content-selection-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.button-base:focus ~ .device-type-bubble-content-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Selected state styling for device selection */
+.device-type-bubble-content-selection-button-container.selected
+    .device-type-bubble-content-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+.device-type-bubble-content-selection-button-container.selected > .button-base {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+    box-shadow: 0px 0px 0px 2px var(--background-default, #FFF), 0px 0px 0px 6px var(--focus-default, #0E4C87);
+}
+
+.device-type-bubble > .chip-wrapper {
+    display: flex;
+    height: 2rem;
+    padding: var(--padding-2xs, 0.25rem) var(--padding-s, 0.75rem);
+    justify-content: center;
+    align-items: center;
+
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8c8e8f);
+}
+
+/* Carousel Title */
+.bubble-carousel-title {
+    color: var(--text-secondary, #0e4c87);
+
+    /* title/medium */
+    font-family: var(--font-primary, 'roboto flex');
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%; /* 1.875rem */
+    letter-spacing: 0.00625rem;
+}
+
+/* Carousel Selection Buttons */
+.bubble-device-carousel-selection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+}
+
+.bubble-device-carousel-selection-button-container {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bubble-device-carousel-selection-button-container > .button-base {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0px;
+}
+
+.bubble-device-carousel-selection-button-container > .button-base:focus {
+    border-radius: 0px;
+    background: var(--neutral-subtle-pressed, #acafb0);
+}
+
+/* Selected state styling for carousel selection buttons */
+.bubble-device-carousel-selection-button-container.selected > .button-base {
+    border-radius: 0px;
+    background: var(--background-default);
+    border-bottom: 3px solid var(--primary-default, #0e4c87);
+}
+
+/* Carousel Grid Buttons Wrapper */
+.app-grid-wrapper {
+    width: 100%;
+    height: 18.5rem;
+    padding: var(--padding-m, 1rem) 0rem;
+    gap: 1rem var(--padding-m, 1rem);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, auto);
+}
+
+.app-grid-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-grid-button > .button-base {
+    width: 6.25rem;
+    height: 7.75rem;
+    max-height: 10rem;
+    padding: var(--padding-xs, 0.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+}
+
+.app-grid-button > .button-base:focus {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+
+    /* Focus state - light */
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+/* Bubble Green Check on Focus */
+.bubble-device-carousel-selection-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.button-base:focus ~ .bubble-device-carousel-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Selected state styling for app grid buttons */
+.app-grid-button-container.selected .bubble-device-carousel-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+.app-grid-button-container.selected > .app-grid-button > .button-base {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+    box-shadow: 0px 0px 0px 2px var(--background-default, #FFF), 0px 0px 0px 6px var(--focus-default, #0E4C87);
+}
+
+.app-grid-icon {
+    color: var(--ADS-text-default, #1e1e1f);
+    text-align: center;
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+
+    /* Icons/medium */
+    font-family: var(--font-icons, 'material symbols outlined');
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 2.25rem */
+}
+
+.app-grid-body {
+    color: var(--text-secondary, #0e4c87);
+    text-align: center;
+
+    /* body/small */
+    font-family: var(--font-primary, 'roboto flex');
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 1.125rem */
+    letter-spacing: 0.025rem;
+}
+
+/* Carousel Navigation*/
+.carousel-navigation-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+}
+
+.carousel-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.carousel-arrow {
+    font-size: 1.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.carousel-arrow-material-symbols {
+    transform: scale(0.6, 0.6);
+    display: flex;
+    padding: var(--padding-xs, 0.5rem);
+    gap: var(--padding-xs, 0.5rem);
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--neutral-500, #707273);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    display: flex;
+    background-color: var(--secondary-default, #005480);
+    box-shadow: 0px 0px 0px 8px var(--secondary-weak, #c9e2f0);
+}
+
+/* Disabled state styling */
+.device-type-bubble-content-selection-button-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.device-type-bubble-content-selection-button-container.disabled > .button-base {
+    cursor: not-allowed;
+}
+
+.device-type-bubble-content-selection-button-container.disabled.selected
+    > .button-base {
+    box-shadow: none;
+}
+
+.bubble-device-carousel-selection-button-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.bubble-device-carousel-selection-button-container.disabled > .button-base {
+    cursor: not-allowed;
+}
+
+.bubble-device-carousel-selection-button-container.disabled.selected
+    > .button-base {
+    box-shadow: none;
+}
+
+.app-grid-button-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.app-grid-button-container.disabled .app-grid-button > .button-base {
+    cursor: not-allowed;
+}
+
+.app-grid-button-container.disabled.selected .app-grid-button > .button-base {
+    box-shadow: none;
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dot.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bubble-button-chip-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Chat disabled state - no visual changes, just interaction blocking */
+.device-type-bubble-content-selection-button-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.device-type-bubble-content-selection-button-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-m, 0.5rem);
+    z-index: 1;
+}
+
+.bubble-device-carousel-selection-button-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.bubble-device-carousel-selection-button-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: 0;
+    z-index: 1;
+}
+
+.app-grid-button-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.app-grid-button-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-m, 0.5rem);
+    z-index: 1;
+}
+
+.carousel-arrow.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.carousel-arrow.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-s, 0.25rem);
+    z-index: 1;
+}
+
+.dot.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.dot.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.bubble-button-chip-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.bubble-button-chip-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-pill, 62.5rem);
+    z-index: 1;
+}

@@ -1,0 +1,114 @@
+/*Complete Bubble User Chat Entry*/
+.user-chat-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+}
+
+/*User Bubble*/
+.user-chat-entry-bubble {
+    display: flex;
+    /* min-width: 21.5625rem; */
+    /* Adjusted in media query */
+    max-width: 100%;
+    /* Changed from 50rem */
+    padding: var(--padding-m, 1rem);
+    align-items: center;
+    gap: 2.875rem;
+
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem
+        var(--radius-l, 1rem);
+    background: var(--neutral-subtle-default, #ebeef0);
+}
+
+.user-chat-entry-bubble-button > .chip-wrapper {
+    display: flex;
+    height: 2rem;
+    padding: var(--padding-2xs, 0.25rem) var(--padding-s, 0.75rem);
+    justify-content: center;
+    align-items: center;
+
+    background-color: transparent;
+
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8c8e8f);
+}
+
+.user-chat-entry-bubble-button > .chip-wrapper:focus {
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8c8e8f);
+
+    /* Focus state - light */
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+/* Selected state styling */
+.user-chat-entry-bubble-button.selected > .chip-wrapper {
+    background: var(--neutral-subtle-pressed, #acafb0);
+    box-shadow: 0px 0px 0px 2px var(--background-default, #FFF), 0px 0px 0px 6px var(--focus-default, #0E4C87);
+}
+
+/* Disabled state styling for round buttons - no visual changes */
+.user-chat-entry-bubble-button.disabled {
+    pointer-events: none;
+}
+
+/* Override any internal chip styling */
+.user-chat-entry-bubble-button.disabled .chip-wrapper,
+.user-chat-entry-bubble-button.disabled .chip-wrapper *,
+.user-chat-entry-bubble-button.disabled > * {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* Chat disabled state - no visual changes, just interaction blocking */
+.user-chat-entry-bubble-button.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.user-chat-entry-bubble-button.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-pill, 62.5rem);
+    z-index: 1;
+}
+
+.user-chat-entry-bubble-icons {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+@media (max-width: 768px) {
+    .user-chat-entry-bubble {
+        min-width: unset;
+        flex-direction: column;
+        /* Stack chips vertically */
+        align-items: stretch;
+        /* Make chips take full width */
+        gap: var(--padding-m, 1rem);
+        /* Reduce gap for vertical layout */
+    }
+
+    .user-chat-entry-bubble > .chip-wrapper {
+        width: 100%;
+        /* Make chips take full available width */
+        justify-content: flex-start;
+        /* Align content to the start */
+    }
+
+    .user-chat-entry-bubble > .chip-wrapper p {
+        font-size: 0.875rem;
+        /* Slightly smaller font size for mobile */
+    }
+}

@@ -1,0 +1,218 @@
+/* Complete Navrail */
+#navrail {
+    width: 64px;
+    height: 100vh;
+    min-height: 500px;
+    background-color: var(--navigation-background, #0f1b29);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    align-self: stretch;
+}
+
+/* Top Part Of The Navrail */
+.navrail-navlinks {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    align-self: stretch;
+}
+
+/* Bottom Part Of The Navrail */
+.navrail-utility {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+/* Navrail Material Symbols */
+.navrail-material-symbol {
+    color: #8AABD1;
+}
+
+/* Navrail Buttons Container */
+.navrail-button-container {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    align-self: center;
+
+    padding: var(--padding-m, 16px);
+}
+
+/* Navrail Buttons Container logo Variation */
+.navrail-button-container--logo {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    align-self: center;
+
+    padding: var(--padding-m, 16px);
+}
+
+.navrail-button-container--logo {
+    transition-property: inherit;
+}
+
+.navrail-button-container--logo:hover {
+    background: #0A4869;
+}
+
+.navrail-button-container--logo:active {
+    background: #103B52;
+}
+
+.navrail-button-container--logo > .icon-button-wrapper {
+    background-color: var(--tertiary-default, #ffbf3f);
+    transition-property: inherit;
+}
+
+.navrail-button-container--logo > .icon-button-wrapper:focus {
+    box-shadow: 0px 0px 0px 2px #ffffff;
+}
+
+/* Navrail Buttons Container Newchat Variation */
+.navrail-button-container--newchat {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    align-self: center;
+
+    padding: var(--padding-m, 16px);
+}
+
+.navrail-button-container--newchat > .button-base:hover {
+    background-color: var(--tertiary-hover, #ffce6b);
+}
+
+.navrail-button-container--newchat > .button-base:active {
+    background-color: var(--tertiary-pressed, #ffdd99);
+}
+
+.navrail-button-container--newchat > .button-base:focus {
+    box-shadow: 0px 0px 0px 2px #122336, 0px 0px 0px 6px #3F89B0;
+}
+
+/**New Chat Button Component Styling**/
+.navrail-button-container--newchat > .button-base {
+    background-color: var(--tertiary-default, #ffbf3f);
+    transition-property: inherit;
+}
+
+/* Navrail Buttons Container Navlinks Variation */
+.navrail-button-container--navigation {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    align-self: center;
+
+    padding: var(--padding-m, 16px);
+}
+
+.navrail-button-container--navigation > .button-base {
+    transition-property: inherit;
+}
+
+.navrail-button-container--navigation > .button-base:hover {
+    background-color: #0A4869;
+}
+
+.navrail-button-container--navigation > .button-base:active {
+    background-color: #103B52;
+}
+
+.navrail-button-container--navigation > .button-base:focus {
+    background-color: #0F1B29;
+    box-shadow: 0px 0px 0px 2px var(--background-default, #FFF), 0px 0px 0px 6px var(--focus-default, #0E4C87);
+}
+
+/*Botton Line Divider*/
+.navrail-divider {
+    width: 70%;
+    border-top: 0.5px solid #8C8E8F;
+}
+
+/*Chat History Drawer Animation*/
+.drawer-container {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Initially hidden */
+.slide-out {
+  transform: translateX(100%);
+}
+
+/* Slide into view */
+.slide-in {
+  transform: translateX(0);
+}
+
+
+/* Medium Desktop */
+@media (max-width: 1399px) {
+
+}
+
+/* Small Desktop */
+@media (max-width: 1199px) {
+    
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+
+}
+
+/* Small Tablet */
+@media (max-width: 767px) {
+
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+    #navrail {
+        width: 100vw;
+        height: fit-content;
+        min-height: unset;
+        background-color: var(--navigation-background, #0f1b29);
+        display: flex;
+
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    .navrail-navlinks {
+        flex-direction: row;
+    }
+
+    .navrail-utility {
+        flex-direction: row;
+        justify-content: center;
+    }
+} 

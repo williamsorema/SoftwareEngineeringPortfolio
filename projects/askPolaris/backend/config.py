@@ -1,0 +1,44 @@
+"""
+Configuration module for the application.
+Handles environment variables and settings.
+"""
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Flask configuration
+FLASK_ENV = os.getenv('FLASK_ENV', 'development')
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
+PORT = int(os.getenv('PORT', 5001))
+
+# Azure SQL Database configuration
+AZURE_SQL_CONNECTION_STRING = os.getenv('AZURE_SQL_CONNECTION_STRING')
+engine = create_engine(AZURE_SQL_CONNECTION_STRING)
+
+# Azure Blob Storage configuration
+AZURE_STORAGE_CONNECTION_STRING = os.getenv('AZURE_STORAGE_CONNECTION_STRING')
+AZURE_BLOB_CONTAINER_USERHELP = os.getenv('AZURE_BLOB_CONTAINER_USERHELP')
+AZURE_BLOB_CONTAINER_PROFILE_PICTURES = os.getenv('AZURE_BLOB_CONTAINER_PROFILE_PICTURES')
+AZURE_BLOB_CONTAINER_CHAT_MEDIA = os.getenv('AZURE_BLOB_CONTAINER_CHAT_MEDIA')
+PROCESS_QUEUE_NAME = os.getenv('AZURE_QUEUE_NAME')
+
+# Azure AI Search configuration
+AZURE_SEARCH_ENDPOINT = os.getenv('AZURE_SEARCH_ENDPOINT')
+AZURE_SEARCH_KEY = os.getenv('AZURE_SEARCH_KEY')
+AZURE_SEARCH_INDEX_NAME = os.getenv('AZURE_SEARCH_INDEX_NAME')
+AZURE_SEARCH_CHATMEDIA_INDEX_NAME = os.getenv('AZURE_SEARCH_CHATMEDIA_INDEX_NAME', 'chatmedia-index')
+SEMANTIC_CONFIG_NAME = os.getenv("SEMANTIC_CONFIG_NAME")
+CHATMEDIA_SEMANTIC_CONFIG_NAME = os.getenv("CHATMEDIA_SEMANTIC_CONFIG_NAME", "chatmedia-semantic-config")
+AZURE_SEARCH_INDEXER_NAME = os.getenv('AZURE_SEARCH_INDEXER_NAME')
+AZURE_SEARCH_API_VERSION = os.getenv('AZURE_SEARCH_API_VERSION')
+
+# Azure OpenAI Service configuration
+AZURE_OPENAI_ENDPOINT = os.getenv('AZURE_OPENAI_ENDPOINT')
+AZURE_OPENAI_API_KEY = os.getenv('AZURE_OPENAI_API_KEY')
+AZURE_OPENAI_DEPLOYMENT_NAME = os.getenv('AZURE_OPENAI_DEPLOYMENT_NAME') 
+AZURE_OPENAI_API_VERSION = os.getenv('AZURE_OPENAI_API_VERSION')
+AZURE_OPENAI_EMBEDDING_DEPLOYMENT_NAME = os.getenv('AZURE_OPENAI_EMBEDDING_DEPLOYMENT_NAME')
+AZURE_OPENAI_EMBEDDING_MODEL = os.getenv('AZURE_OPENAI_EMBEDDING_MODEL')

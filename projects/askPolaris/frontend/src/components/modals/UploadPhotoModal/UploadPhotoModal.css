@@ -1,0 +1,252 @@
+/* UploadPhotoModal.css */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px;
+    /* Adjust as needed */
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.modal-recommendation {
+    font-size: 0.875rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.file-input-area {
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.file-input-area-selected {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.file-info-and-remove {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.btn-browse-file-small {
+    background-color: #e9ecef;
+    color: #333;
+    border: 1px solid #ced4da;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn-browse-file-small:hover {
+    background-color: #dde2e6;
+}
+
+.selected-file-name-text {
+    font-size: 0.9rem;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-remove-file {
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.25rem;
+    line-height: 1;
+}
+
+.btn-remove-file:hover {
+    color: #333;
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    height: 8px;
+    margin-top: 0.5rem;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    border-radius: 4px;
+    transition: width 0.3s ease-in-out;
+}
+
+.upload-success-message {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.btn-browse-file {
+    background-color: #e9ecef;
+    /* Light grey */
+    color: #333;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.btn-browse-file:hover {
+    background-color: #dde2e6;
+}
+
+.selected-file-name {
+    font-size: 0.85rem;
+    color: #333;
+    margin-top: 0.5rem;
+}
+
+.image-preview-modal {
+    width: 150px;
+    /* Adjust as needed */
+    height: 150px;
+    /* Adjust as needed */
+    border: 1px solid #eee;
+    margin: 0 auto 1.5rem auto;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-preview-modal img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.modal-actions .btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.upload-btn-modal {
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    color: white;
+    border: 1px solid var(--ui-deep-space-blue-800, #003A6C);
+}
+
+.upload-btn-modal:disabled {
+    background-color: #D1D5DB;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+.upload-btn-modal:hover:not(:disabled) {
+    background-color: var(--ui-deep-space-blue-700, #004d8c);
+    border-color: var(--ui-deep-space-blue-700, #004d8c);
+}
+
+.cancel-btn-modal {
+    background-color: transparent;
+    color: #333;
+    border: 1px solid transparent;
+}
+
+.cancel-btn-modal:hover {
+    text-decoration: underline;
+}
+
+/* Styles for the new inline progress bar */
+.progress-bar-container-inline {
+    width: 100%;
+    background-color: #dddddd;
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-bar-fill-inline {
+    height: 100%;
+    background-color: #0056b3;
+    border-radius: 4px;
+    transition: width 0.2s ease-in-out;
+}
+
+/* Ensure crop container still has its margin */
+.crop-container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    /* Added to center the ReactCrop component if it doesn't fill width */
+    justify-content: center;
+    /* Center the ReactCrop component */
+}
+
+.ReactCrop__crop-selection {
+    /* border: 2px dashed #007bff; */
+    /* Removed blue dashed border */
+    border: none;
+    /* Or border: 0; */
+}
+
+.ReactCrop__image {
+    max-height: 350px;
+    /* Ensure this is respected */
+    object-fit: contain;
+}

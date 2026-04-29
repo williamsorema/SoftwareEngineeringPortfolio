@@ -1,0 +1,38 @@
+/*Complete Bubble User Chat Entry*/
+.chat-user-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-user-avatar-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--ui-deep-space-blue-800, #003a6c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    padding: 0;
+    overflow: hidden;
+}
+
+.chat-user-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.chat-user-avatar-initials {
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.chat-user-avatar-text {
+    padding-left: 8px;
+}

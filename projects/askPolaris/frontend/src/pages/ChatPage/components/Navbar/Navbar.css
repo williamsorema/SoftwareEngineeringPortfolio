@@ -1,0 +1,56 @@
+.navbar {
+    display: flex;
+    width: 100%; 
+    height: 64px;
+    padding: 0rem var(--padding-l, 1.5rem);
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+
+    background: var(--surface-default, rgba(255, 255, 255, 0.60));
+}
+
+.navbar-askpolaris {
+    position: relative;
+    right: 70px;
+    transform: scale(0.40, 0.40);
+}
+
+.navbar-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.navbar-user-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.navbar-user-avatar-initials {
+    width: 100%;
+    height: 100%;
+    background-color: #003A6C;
+    /* Atlas Deep Space Blue */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.navbar>.icon-button-wrapper {
+    width: 40px;
+    height: 40px;
+}
+
+.navbar-user-avatar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}

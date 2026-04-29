@@ -1,0 +1,29 @@
+/*Issue Type Bubble*/
+.chat-user-bubble {
+    display: flex;
+    min-width: 21.5625rem;
+    max-width: 50rem;
+    padding: var(--padding-m, 1rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem var(--radius-l, 1rem);
+    border: 1px solid var(--border-weak, #CDD0D1);
+    background: var(--neutral-subtle-default, #EBEEF0);
+}
+
+.chat-user-options{
+    display: flex;
+}
+
+.chat-user-options > .button-base{
+   display: flex;
+    width: 2.5rem;
+    padding: var(--padding-xs, 0.5rem);
+    justify-content: center;
+    align-items: center;
+    gap: var(--padding-xs, 0.5rem);
+}

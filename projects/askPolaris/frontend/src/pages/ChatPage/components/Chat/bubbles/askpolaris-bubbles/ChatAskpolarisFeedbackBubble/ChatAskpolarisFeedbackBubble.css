@@ -1,0 +1,31 @@
+/*Issue Type Bubble*/
+.chat-askpolaris-bubble {
+    display: flex;
+    min-width: 21.5625rem;
+    max-width: 50rem;
+    padding: var(--padding-m, 1rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem;
+    border: 1px solid var(--border-weak, #CDD0D1);
+}
+
+.chat-askpolaris-bubble-feedback {
+    display: flex;
+    gap: var(--padding-m, 1rem);
+}
+
+.chat-askpolaris-bubble-feedback > .chip-wrapper {
+    display: flex;
+    height: 2rem;
+    padding: var(--padding-2xs, 0.25rem) var(--padding-s, 0.75rem);
+    justify-content: center;
+    align-items: center;
+
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8C8E8F);
+}

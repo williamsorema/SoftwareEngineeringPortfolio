@@ -1,0 +1,61 @@
+#app {
+	display: flex;
+	min-height: 100vh;
+}
+
+.app-left {
+    width: fit-content;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+}
+
+.app-right {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Medium Desktop */
+@media (max-width: 1399px) {
+
+}
+
+/* Small Desktop */
+@media (max-width: 1199px) {
+    
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+
+}
+
+/* Small Tablet */
+@media (max-width: 767px) {
+
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+    #app {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 95%;
+        height: fit-content;
+        overflow: hidden;
+    }
+
+    .app-right {
+        overflow: hidden;
+        min-height: unset;
+    }
+
+    .app-left {
+        overflow: hidden;
+        min-height: unset;
+    }
+} 

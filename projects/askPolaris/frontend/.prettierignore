@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+build
+coverage
+.vscode
+.idea
+*.log
+*.local
+.DS_Store
+.npmrc
+**/.npmrc

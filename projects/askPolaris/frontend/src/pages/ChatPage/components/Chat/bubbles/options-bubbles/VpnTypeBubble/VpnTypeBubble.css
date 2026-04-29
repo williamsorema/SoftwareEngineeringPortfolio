@@ -1,0 +1,181 @@
+/*vpn Type Bubble*/
+.vpn-type-bubble {
+    display: flex;
+    min-width: 21.5625rem;
+    max-width: 50rem;
+    padding: var(--padding-m, 1rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem)
+        var(--radius-l, 1rem) 0rem;
+    border: 1px solid var(--border-weak, #cdd0d1);
+}
+
+/*Bubble Contents*/
+.vpn-type-bubble-content-selection {
+    display: flex;
+    padding: var(--padding-m, 1rem) 0rem;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    flex-wrap: wrap;
+}
+
+/*Button Containers*/
+.vpn-type-bubble-content-selection-button-container {
+    position: relative;
+    display: flex;
+}
+
+/*Buttons Styling*/
+.vpn-type-bubble-content-selection-button-container > .button-base {
+    height: 124px;
+    width: 100px;
+    padding: var(--padding-xs, 0.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--padding-s, 0.75rem);
+
+    width: 120px;
+    flex-wrap: nowrap;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.vpn-type-bubble-content-selection-button-container > .button-base:focus {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+
+    /* Focus state - light */
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+.vpn-type-bubble-content-selection-text {
+    height: fit-content;
+}
+
+.vpn-type-bubble-content-selection-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+}
+
+.vpn-type-bubble-content-selection-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-property: inherit;
+}
+
+.button-base:focus ~ .vpn-type-bubble-content-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Selected state styling for VPN type buttons */
+.vpn-type-bubble-content-selection-button-container.selected
+    .vpn-type-bubble-content-selection-check {
+    opacity: 1;
+    visibility: visible;
+}
+
+.vpn-type-bubble-content-selection-button-container.selected > .button-base {
+    border-radius: var(--radius-m, 0.5rem);
+    background: var(--neutral-subtle-pressed, #acafb0);
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 4px var(--primary-default, #0e4c87);
+}
+
+.vpn-type-bubble > .chip-wrapper {
+    display: flex;
+    height: 2rem;
+    padding: var(--padding-2xs, 0.25rem) var(--padding-s, 0.75rem);
+    justify-content: center;
+    align-items: center;
+
+    border-radius: var(--radius-pill, 62.5rem);
+    border: 1px solid var(--border-default, #8c8e8f);
+}
+
+/* Disabled state styling */
+.vpn-type-bubble-content-selection-button-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.vpn-type-bubble-content-selection-button-container.disabled > .button-base {
+    cursor: not-allowed;
+}
+
+.vpn-type-bubble-content-selection-button-container.disabled.selected
+    > .button-base {
+    box-shadow: none;
+}
+
+.bubble-button-chip-container.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Chat disabled state - no visual changes, just interaction blocking */
+.vpn-type-bubble-content-selection-button-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.vpn-type-bubble-content-selection-button-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-m, 0.5rem);
+    z-index: 1;
+}
+
+.bubble-button-chip-container.chat-disabled {
+    pointer-events: none;
+    cursor: default;
+    position: relative;
+}
+
+.bubble-button-chip-container.chat-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    border-radius: var(--radius-pill, 62.5rem);
+    z-index: 1;
+}

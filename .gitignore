@@ -1,0 +1,104 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+# =========================
+# Node / Frontend
+# =========================
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# C / C++ / Compiler Projects
+# =========================
+*.o
+*.out
+*.exe
+*.obj
+*.class
+*.myo
+
+# Generated parser / lexer files
+*.tab.c
+*.tab.h
+lex.yy.c
+y.output
+
+# =========================
+# Compiler Test Outputs
+# =========================
+*.lst
+
+# =========================
+# LaTeX Build Files
+# =========================
+*.aux
+*.bbl
+
+# =========================
+# Unity / Game Dev (RATM FIXED SECTION)
+# =========================
+# Core Unity generated folders
+Library/
+Temp/
+Obj/
+Logs/
+UserSettings/
+
+# Build outputs (your .exe game, builds, etc.)
+Build/
+Builds/
+*.exe
+
+# Unity cache / generated runtime data
+*.dll
+*.assets
+*.resS
+*.resource
+app.info
+
+# IDE-generated Unity files
+*.csproj
+*.sln
+
+# =========================
+# LAMP / PHP Projects
+# =========================
+*.log
+*.cache
+*.tmp
+
+# =========================
+# OS / System files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Windows metadata junk
+*:Zone.Identifier
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Logs (general cleanup)
+# =========================
+logs/

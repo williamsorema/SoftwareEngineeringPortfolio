@@ -1,0 +1,233 @@
+.mip-my-info {
+    padding: 0;
+    margin-top: 1.5rem;
+}
+
+.mip-my-info h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    color: var(--text-default);
+}
+
+.mip-my-info p {
+    color: var(--text-weak);
+    font-size: 0.875rem;
+    margin: 0 0 2.5rem 0;
+}
+
+.mip-my-info-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.mip-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mip-form-group label {
+    font-weight: 600;
+    color: var(--text-default);
+    font-size: 0.9rem;
+}
+
+.mip-form-group input,
+.mip-form-group select {
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    font-size: 1rem;
+    border: none;
+    border-bottom: 1px solid var(--border-default);
+    border-radius: 0;
+    box-sizing: border-box;
+    background-color: transparent;
+    transition: border-color 0.2s, background-color 0.2s;
+    color: var(--text-default);
+}
+
+.mip-form-group input:focus,
+.mip-form-group select:focus {
+    outline: none;
+    border-bottom-color: #003A6C;
+    /* Themed blue from profile setup */
+    background-color: var(--neutral-subtle-hover);
+    /* Light grey on focus */
+    box-shadow: none;
+    /* Remove existing box-shadow */
+}
+
+.mip-form-group .body-small {
+    color: var(--text-weak);
+    font-size: 0.8rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+/* Disabled state for inputs */
+.mip-form-group input:disabled {
+    background-color: var(--neutral-subtle-default);
+    color: var(--text-weak);
+    cursor: not-allowed;
+}
+
+/* Styles for react-select to match ProfileSetupPage */
+.mip-form-control-react-select .react-select__control {
+    padding: 0.2rem;
+    border: 1px solid var(--border-weak);
+    background-color: var(--background-default);
+    border-radius: 8px;
+    color: var(--text-default);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background-color 0.2s;
+    box-shadow: none;
+}
+
+.mip-form-control-react-select .react-select__control--is-focused {
+    border-color: #3b82f6;
+    background-color: var(--background-default);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.mip-form-control-react-select .react-select__control--is-disabled {
+    background-color: var(--neutral-subtle-default);
+    border-color: var(--border-weak);
+    color: var(--text-weak);
+    cursor: not-allowed;
+}
+
+.mip-form-control-react-select .react-select__indicator-separator {
+    display: block;
+    align-self: stretch;
+    background-color: hsl(0, 0%, 80%);
+    margin-bottom: 8px;
+    margin-top: 8px;
+    width: 1px;
+    box-sizing: border-box;
+}
+
+.mip-form-control-react-select .react-select__placeholder {
+    color: var(--text-weak);
+}
+
+.mip-radio-group {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+}
+
+.mip-radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    cursor: pointer;
+    color: var(--text-default);
+}
+
+.mip-radio-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #3b82f6;
+}
+
+/* Style for disabled radio buttons' labels */
+.mip-radio-group label:has(input[type="radio"]:disabled) {
+    color: var(--text-weak);
+    cursor: not-allowed;
+}
+
+.mip-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.mip-form-actions {
+    position: relative;
+    bottom: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+}
+
+.mip-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.mip-btn-primary {
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    color: white;
+    border: 1px solid var(--ui-deep-space-blue-800, #003A6C);
+}
+
+.mip-btn-primary:hover {
+    background-color: var(--ui-deep-space-blue-900, #002c54);
+    border-color: var(--ui-deep-space-blue-900, #002c54);
+}
+
+.mip-btn-secondary {
+    background-color: transparent;
+    color: var(--text-weak);
+    border: 1px solid var(--border-weak);
+}
+
+.mip-btn-secondary:hover {
+    background-color: var(--neutral-subtle-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .mip-form-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .mip-radio-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .mip-form-actions {
+        flex-direction: column;
+    }
+
+    .mip-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575px) {
+    .mip-my-info {
+        margin-top: 1rem;
+    }
+
+    .mip-my-info-form {
+        gap: 2rem;
+    }
+
+    .mip-form-row {
+        gap: 1.5rem;
+    }
+
+    .mip-form-actions {
+        margin-top: 2rem;
+    }
+}

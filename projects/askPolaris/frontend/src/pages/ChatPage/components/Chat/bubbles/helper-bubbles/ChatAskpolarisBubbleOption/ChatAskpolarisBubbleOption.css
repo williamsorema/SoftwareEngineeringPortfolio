@@ -1,0 +1,20 @@
+.chat-askpolaris-options{
+    display: flex;
+}
+
+.chat-askpolaris-options > .button-base{
+   display: flex;
+    width: 2.5rem;
+    padding: var(--padding-xs, 0.5rem);
+    justify-content: center;
+    align-items: center;
+    gap: var(--padding-xs, 0.5rem);
+}
+
+.chat-askpolaris-options-icons {
+    transform: scale(1.6, 1.6);
+}
+
+.chat-askpolaris-options-icons-regenerate {
+     transform: scale(1.2, 1.2);
+}

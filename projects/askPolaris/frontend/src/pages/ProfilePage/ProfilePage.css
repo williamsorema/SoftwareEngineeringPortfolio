@@ -1,0 +1,330 @@
+#profile {
+	display: flex;
+	height: 100vh;
+    overflow: hidden;
+}
+
+.mip-app-left {
+    width: fit-content;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+}
+
+.mip-app-right {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.mip-profile-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+}
+
+.mip-profile-page-main-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.mip-profile-container {
+    display: flex;
+    max-width: 1200px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+    width: 100%;
+}
+
+.mip-profile-header {
+    display: flex;
+    max-width: 1200px;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    gap: 12px;
+    align-self: stretch;
+    flex-wrap: wrap;
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.mip-profile-logout {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: var(--tonal---secondary-default, #0E415C);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.mip-profile-header-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.mip-profile-avatar-container {
+    position: relative;
+    z-index: 1;
+}
+
+.mip-profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* border: 4px solid white; */
+}
+
+.mip-profile-avatar-edit {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: #d1e9ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    left: 30px;
+    bottom: -20px;
+}
+
+.mip-profile-avatar-edit img {
+    width: 24px;
+    height: 24px;
+}
+
+.mip-header-name {
+    display: flex;
+    min-width: 178px;
+    max-width: 1000px;
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 0;
+}
+
+.mip-user-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    background-color: #0d2135;
+    color: white;
+    padding: 16px 24px 16px 60px;
+    border-radius: 12px;
+    margin-left: -50px;
+    min-height: 80px;
+}
+
+.mip-profile-name {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+}
+
+.mip-profile-email {
+    margin: 0;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+}
+
+.mip-update-profile-photo {
+    display: none;
+}
+
+.mip-profile-body {
+    padding: 0;
+    margin-bottom: 2rem;
+    height: 100px;
+    width: 100%;
+}
+
+.mip-profile-body .headline-large {
+    color: var(--text-default);
+    font-family: 'Roboto Flex', sans-serif;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+    /* 33.6px */
+}
+
+.mip-header-container {
+    display: flex;
+    max-width: 1200px;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+    gap: 12px;
+    align-self: stretch;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #cdd0d1;
+}
+
+.mip-id-card-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.mip-tabs-container {
+    display: flex;
+    min-width: 345px;
+    max-width: 600px;
+    flex-direction: column;
+    background-color: var(--neutral-subtle-default);
+}
+
+.mip-profile-tab-content {
+    margin-top: 1.5rem;
+}
+
+.mip-profile-body .tabs-container {
+    display: flex;
+    min-width: 345px;
+    max-width: 600px;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+
+/* Hide the old h2 */
+.mip-profile-body>h2 {
+    display: none;
+}
+
+/* Media Queries for Responsive Design */
+
+/* Large Desktop */
+@media (max-width: 1400px) {
+    .mip-profile-container {
+        max-width: 1250px;
+        padding: 3rem;
+    }
+}
+
+/* Medium Desktop */
+@media (max-width: 1199px) {
+    .mip-profile-container {
+        max-width: 700px;
+    }
+
+    .mip-profile-avatar {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* Small Desktop */
+@media (max-width: 991px) {
+    .mip-profile-page-main-content {
+        padding: 1.5rem;
+    }
+
+    .mip-profile-container {
+        padding: 1.5rem;
+    }
+}
+
+/* Tablet */
+@media (max-width: 767px) {
+    .mip-profile-page-main-content {
+        padding: 1rem;
+        align-items: stretch;
+    }
+
+    .mip-profile-container {
+        padding: 1rem;
+        margin-top: 0;
+        border-radius: 12px;
+    }
+
+    .mip-profile-avatar {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+    .mip-app-left {
+        display: none;
+    }
+
+    .mip-app-right {
+        width: 100vw;
+    }
+
+    .mip-profile-header {
+        justify-content: center;
+    }
+
+    .mip-profile-page-main-content {
+        padding: 0.75rem;
+    }
+
+    .mip-profile-container {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .mip-profile-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .mip-profile-name {
+        font-size: 1.25rem;
+    }
+
+    .mip-profile-email {
+        font-size: 0.875rem;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+    .mip-profile-page-main-content {
+        padding: 0.5rem;
+    }
+
+    .mip-profile-header {
+        justify-content: center;
+    }
+
+    .mip-profile-container {
+        padding: 0.75rem;
+    }
+
+    .mip-profile-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .mip-profile-name {
+        font-size: 1.125rem;
+    }
+
+    .mip-profile-email {
+        font-size: 0.8rem;
+    }
+}

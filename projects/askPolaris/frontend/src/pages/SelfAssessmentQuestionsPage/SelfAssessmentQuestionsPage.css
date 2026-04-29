@@ -1,0 +1,505 @@
+/* SelfAssessmentQuestionsPage.css */
+
+:root {
+    --saq-primary-color: #4A90E2;
+    /* A blue shade, adjust as needed */
+    --saq-secondary-color: #50E3C2;
+    /* A teal/mint shade for completed items */
+    --saq-background-color: #ffffff;
+    --saq-card-background-color: #FFFFFF;
+    --saq-text-color: #333333;
+    --saq-light-text-color: #7f8c9b;
+    --saq-border-color: #D1D5DB;
+    --saq-progress-bar-background: #D8D8D8;
+    --saq-button-text-color: #FFFFFF;
+}
+
+.saq-page-container {
+    background-color: var(--saq-background-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.saq-centered-content {
+    width: 100%;
+    max-width: 800px;
+    /* Adjust as needed */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Progress Bar Styles */
+.saq-progress-bar-container {
+    width: 100%;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.saq-progress-bar {
+    width: 100%;
+    height: 32px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.saq-progress-bar-track,
+.saq-progress-bar-fill {
+    position: absolute;
+    height: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 10px;
+}
+
+.saq-progress-bar-track {
+    background-color: #dcdfe0;
+    width: 100%;
+    z-index: 1;
+}
+
+.saq-progress-bar-fill {
+    position: absolute;
+    height: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 4px;
+    background-color: #a1c9de;
+    width: 0;
+    z-index: 2;
+    transition: width 0.4s ease;
+    left: 14px;
+}
+
+.saq-progress-nodes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 3;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.saq-progress-node {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #acafb0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.4s ease;
+    z-index: 1;
+}
+
+.saq-progress-node.completed {
+    background-color: #18693e;
+    color: white;
+}
+
+.check-icon-svg {
+    width: 12px;
+    height: 12px;
+}
+
+.saq-progress-thumb {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1A2A44;
+    top: 50%;
+    transform: translate(-30%, -50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: left 0.4s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.saq-progress-text {
+    font-size: 0.9rem;
+    color: var(--saq-light-text-color);
+    font-weight: 500;
+}
+
+
+/* Question Card Styles */
+.saq-question-card-container {
+    background-color: var(--saq-card-background-color);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #000000;
+    min-height: 580px;
+    max-height: 580px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.saq-card-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 4px;
+}
+
+.saq-question-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.saq-question-title-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.saq-question-number {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #0e4c87;
+    line-height: 1;
+}
+
+.saq-question-number.has-error {
+    color: #691818;
+}
+
+.saq-question-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1A2A44;
+    margin: 0;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.saq-rating-container {
+    padding: 2rem 1rem;
+}
+
+.saq-slider-wrapper {
+    position: relative;
+    height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.saq-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: #dcdfe0;
+    border-radius: 8px;
+    outline: none;
+    padding: 0;
+    margin: 0;
+}
+
+.saq-slider-track-dots {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.saq-slider-track-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #C5D1DE;
+}
+
+.saq-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1A2A44;
+    cursor: pointer;
+    border: none;
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(48 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="white"/></g></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    z-index: 2;
+}
+
+.saq-slider::-moz-range-thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1A2A44;
+    cursor: pointer;
+    border: none;
+    background-image: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(48 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="white"/></g></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    z-index: 2;
+}
+
+/* Hover state */
+.saq-slider:hover::-webkit-slider-thumb {
+    background-color: #1A2A44;
+    box-shadow: 0 0 0 3px #d1dfe6;
+    background-image: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(45 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="%23AECBFA"/></g></svg>');
+}
+
+.saq-slider:hover::-moz-range-thumb {
+    background-color: #1A2A44;
+    box-shadow: 0 0 0 3px #d1dfe6;
+    background-image: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(45 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="%23AECBFA"/></g></svg>');
+}
+
+/* Active/Pressed state */
+.saq-slider:active::-webkit-slider-thumb {
+    background-color: #d1dfe6;
+    /* This is the outer circle's color */
+    background-image:
+        /* The arrow icon (top layer) */
+        url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(45 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="%23AECBFA"/></g></svg>'),
+        /* The inner dark blue circle (bottom layer) */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="%231A2A44"/></svg>');
+    background-size: 14px 14px, 20px 20px;
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, center;
+    box-shadow: none;
+    border: none;
+}
+
+.saq-slider:active::-moz-range-thumb {
+    background-color: #d1dfe6;
+    /* This is the outer circle's color */
+    background-image:
+        /* The arrow icon (top layer) */
+        url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="3 2.2 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(45 7 7)"><path d="M2.20813 7.14723L11.4167 2.58333L8.08375 11.209L6.56237 8.16708L2.20813 7.14723Z" fill="%23AECBFA"/></g></svg>'),
+        /* The inner dark blue circle (bottom layer) */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="%231A2A44"/></svg>');
+    background-size: 14px 14px, 20px 20px;
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, center;
+    box-shadow: none;
+    border: none;
+}
+
+/* Focus state */
+.saq-slider:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px #D6DCE5, 0 0 0 6px #2C4A7E;
+}
+
+.saq-slider:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 4px #D6DCE5, 0 0 0 6px #2C4A7E;
+}
+
+.saq-slider-labels {
+    position: relative;
+    height: 1.5em;
+    margin: 1rem 12px 0;
+}
+
+.saq-slider-label {
+    font-size: 0.9rem;
+    color: var(--saq-light-text-color);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.saq-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.saq-option-card {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.saq-option-card:hover {
+    background-color: #f0f0f0;
+}
+
+.saq-option-card.selected {
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.saq-option-radio {
+    /* Custom radio button styles */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #acafb0;
+    background-color: white;
+    cursor: pointer;
+    margin-right: 1rem;
+    position: relative;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.saq-option-card:hover .saq-option-radio {
+    border-color: #1A2A44;
+}
+
+.saq-option-radio:checked {
+    border-color: #1A2A44;
+}
+
+.saq-option-radio:checked::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #1A2A44;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.saq-option-checkbox {
+    /* Custom checkbox styles */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 2px solid #acafb0;
+    background-color: white;
+    cursor: pointer;
+    margin-right: 1rem;
+    position: relative;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.saq-option-card:hover .saq-option-checkbox {
+    border-color: #1A2A44;
+}
+
+.saq-option-checkbox:checked {
+    background-color: #1A2A44;
+    border-color: #1A2A44;
+}
+
+.saq-option-checkbox:checked::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.saq-option-label {
+    font-size: 1rem;
+    color: var(--saq-text-color);
+    line-height: 1.5;
+}
+
+/* Navigation Buttons Styles */
+.saq-navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    flex-shrink: 0;
+}
+
+.saq-nav-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* Space between icon and text */
+    font-family: inherit;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.saq-nav-button:hover {
+    opacity: 0.85;
+}
+
+.saq-nav-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #1A2A44;
+    color: white;
+    transition: transform 0.2s ease-in-out;
+}
+
+.saq-nav-button:hover .saq-nav-icon-wrapper {
+    transform: scale(1.05);
+}
+
+.saq-nav-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1A2A44;
+}
+
+/* Error Message */
+.saq-error-message {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #691818;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.saq-error-icon {
+    flex-shrink: 0;
+}

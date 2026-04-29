@@ -1,0 +1,316 @@
+/* General Page Styles */
+.register-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Align to top to see content if it overflows */
+    min-height: 100vh;
+    background-color: #ffffff;
+    /* White background */
+    padding: 2rem;
+    box-sizing: border-box;
+    font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+        Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.register-form-wrapper {
+    width: 100%;
+    max-width: 500px;
+    /* Max width of the form area */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 2rem;
+    /* Some space from the top */
+}
+
+/* Logo and Titles */
+.register-logo {
+    font-size: 1.5rem;
+    /* Approximate size */
+    font-weight: bold;
+    color: #005a9c;
+    /* A blue color, adjust as needed */
+    margin-bottom: 2rem;
+}
+
+.register-logo-image {
+    height: 30px;
+    /* Adjusted size */
+    width: auto;
+    margin-bottom: 2rem;
+    /* color: #005A9C; */
+    /* No longer needed as SVG is pre-colored */
+}
+
+.register-title {
+    font-size: 2rem;
+    /* Approximate size */
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 1.5rem;
+}
+
+.register-subtitle {
+    font-size: 1rem;
+    color: #666666;
+    margin-bottom: 2.5rem;
+}
+
+/* Error Message */
+.register-error-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    padding: 0.5rem;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.375rem;
+}
+
+/* Form Styles */
+.register-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* Spacing between form elements */
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    /* Spacing between First Name and Last Name */
+}
+
+.form-input {
+    flex-grow: 1;
+    /* Allows inputs in a row to share space */
+    padding: 0.75rem 1rem;
+    border: 1px solid #cccccc;
+    border-radius: 0.375rem;
+    /* Rounded corners for inputs */
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-input.email-input {
+    width: 100%;
+    /* Email input takes full width */
+}
+
+.form-input::placeholder {
+    color: #999999;
+}
+
+/* Button Styles */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 2rem;
+    /* Pill-shaped buttons */
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary.create-account-btn {
+    background-color: #b0b8c0;
+    /* Greyish color from image */
+    color: #ffffff;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 1.125rem;
+    margin-top: 1rem;
+    /* Space above create account button */
+}
+
+/* Style for the button when the form is valid */
+.btn-primary.create-account-btn.form-valid {
+    background-color: var(--ui-deep-space-blue-800, #003a6c);
+    /* Fallback if var not defined */
+    color: #ffffff;
+}
+
+/* Style for the button when it's disabled */
+.btn-primary.create-account-btn:disabled {
+    background-color: #d1d5db;
+    /* A light grey for disabled state */
+    color: #9ca3af;
+    /* Muted text color for disabled state */
+    cursor: not-allowed;
+}
+
+.btn-primary.create-account-btn:hover {
+    background-color: #98a0a8;
+    /* Darker shade for hover */
+}
+
+.btn-secondary.cancel-btn {
+    background-color: transparent;
+    color: #333333;
+    font-weight: 500;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 1.125rem;
+}
+
+.btn-secondary.cancel-btn:hover {
+    background-color: #e5e7eb;
+    /* A light grey for hover */
+    text-decoration: none;
+    border-radius: 2rem;
+}
+
+/* ADS Chip styling for buttons */
+.btn-primary.create-account-btn > .chip-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2rem;
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    font-size: inherit;
+    font-weight: inherit;
+    padding: 0;
+    margin: 0;
+    min-height: unset;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: none !important;
+}
+
+.btn-primary.create-account-btn > .chip-wrapper:hover {
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.btn-secondary.cancel-btn > .chip-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2rem;
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    font-size: inherit;
+    font-weight: inherit;
+    padding: 0;
+    margin: 0;
+    min-height: unset;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: none !important;
+}
+
+.btn-secondary.cancel-btn > .chip-wrapper:hover {
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Login Prompt */
+.login-prompt {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    color: #333333;
+}
+
+.login-link {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 0.5rem;
+    border: 1px solid #a0a0a0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    transition:
+        background-color 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-link:hover {
+    text-decoration: none;
+    background-color: #f0f0f0;
+}
+
+/* ADS Chip styling for login link */
+.login-link > .chip-wrapper {
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    font-size: inherit;
+    font-weight: inherit;
+    padding: 0;
+    margin: 0;
+    min-height: unset;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: none !important;
+}
+
+.login-link > .chip-wrapper:hover {
+    background: inherit !important;
+    color: inherit !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .register-form-wrapper {
+        padding-top: 1rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        /* Stack first name and last name on smaller screens */
+        gap: 0;
+        /* Remove gap from the row itself */
+    }
+
+    .form-row > .form-input:first-child {
+        margin-bottom: 1rem;
+        /* Add explicit margin to the first input in the row */
+    }
+
+    .register-logo {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .register-logo-image {
+        height: 24px;
+        /* Adjusted size for smaller screens */
+        margin-bottom: 1.5rem;
+    }
+
+    .register-title {
+        font-size: 1.75rem;
+    }
+
+    .register-subtitle {
+        margin-bottom: 2rem;
+    }
+}

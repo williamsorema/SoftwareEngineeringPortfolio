@@ -1,0 +1,87 @@
+/*Issue Type Bubble*/
+.chat-user-bubble {
+    display: flex;
+    min-width: 435px;
+    max-width: 800px;
+    padding: var(--padding-m, 1rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-s, 0.75rem);
+    align-self: stretch;
+    border-radius: var(--radius-l, 1rem) var(--radius-l, 1rem) 0rem var(--radius-l, 1rem);
+    border: 1px solid var(--border-weak, #cdd0d1);
+    background: var(--neutral-subtle-default, #ebeef0);
+    background-color: yellow;
+}
+
+.file-user-bubble {
+    display: flex;
+    min-width: 300px;
+    max-width: 350px;
+    padding: var(--padding-xs, 8px) var(--padding-s, 12px);
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--padding-xs, 8px);
+    flex: 1 0 0; 
+
+    background: var(--neutral-subtle-default, #EBEEF0);
+}
+
+/* Attached file display */
+.chat-attached-file {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.chat-attached-file-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: left;
+}
+
+.chat-attached-file .material-symbols-outlined {
+    font-size: 1.25rem;
+    color: var(--neutral-default, #5c5e60);
+}
+
+.file-info {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 20px;
+}
+
+.chat-attached-file .file-info {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    overflow: hidden;;
+}
+
+.chat-attached-file .file-name {
+    color: var(--neutral-strong, #1b1d1f);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-attached-file .file-size {
+    color: var(--neutral-default, #5c5e60);
+}
+
+.material-file {
+    color: black !important;
+}
+
+@media (max-width: 768px) {
+    .chat-user-bubble {
+        min-width: unset;
+        /* Allow it to be smaller on mobile */
+        /* Consider reducing padding further if needed for very small screens */
+        /* padding: var(--padding-s, 0.75rem); */
+    }
+}

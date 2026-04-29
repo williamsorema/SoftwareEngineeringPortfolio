@@ -1,0 +1,120 @@
+.mip-my-devices {
+    width: 100%;
+}
+
+.mip-devices-grid {
+    display: flex;
+    padding: var(--padding-m, 1rem) 0rem;
+    align-items: center;
+    gap: var(--padding-l, 1.5rem);
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.mip-device-card {
+    position: relative;
+    display: flex;
+}
+
+.mip-device-card-inner {
+    height: 229px;
+    width: 154px;
+    display: flex;
+    padding: var(--padding-s, 0.75rem);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--padding-s, 0.75rem);
+    border-radius: var(--radius-m, 0.5rem);
+    background-color: var(--ads-color-background-secondary-default);
+    border: 1px solid var(--ads-color-border-primary-default);
+    transition: inherit;
+    transition-property: inherit;
+    transition-duration: inherit;
+}
+
+.mip-device-card-inner:hover {
+    background: var(--neutral-subtle-pressed, #acafb0);
+    border-radius: var(--radius-m, 0.5rem);
+    box-shadow:
+        0px 0px 0px 2px var(--background-default, #fff),
+        0px 0px 0px 6px var(--focus-default, #0e4c87);
+}
+
+.mip-device-image {
+    display: flex;
+    width: 8.125rem;
+    height: 8.125rem;
+    padding: 0.28763rem 0rem;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.mip-verified-checkmark {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    visibility: visible;
+}
+
+.mip-device-image ~ p {
+    width: 140px;
+}
+
+.mip-device-card p {
+    margin: 0;
+    text-align: center;
+}
+
+.mip-devices-grid > p {
+    color: var(--text-secondary, #0e4c87);
+    text-align: center;
+    font-family: var(--font-primary, 'roboto flex');
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    margin: 2rem 0;
+}
+
+.mip-device-image-container {
+    width: 8.125rem;
+    height: 8.125rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.mip-device-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.mip-label-small {
+    font-family: var(--font-primary, "Roboto Flex");
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 0.9375rem */
+    letter-spacing: 0.03125rem;
+}
+
+.mip-label-medium {
+    font-family: var(--font-primary, "Roboto Flex");
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 1.125rem */
+    letter-spacing: 0.03125rem;
+}

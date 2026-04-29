@@ -1,0 +1,30 @@
+/*Complete Bubble User Chat Entry*/
+.chat-askpolaris-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.chat-askpolaris-avatar > .icon-button-wrapper {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: default;
+
+    background-color: var(--tertiary-default);
+}
+
+.chat-askpolaris-avatar > .icon-button-wrapper:hover {
+    background-color: none;
+}
+
+.chat-askpolaris-avatar-icon {
+    transform: scale(2, 2);
+}
+
+.chat-askpolaris-avatar-text {
+    padding-left: 8px;
+}

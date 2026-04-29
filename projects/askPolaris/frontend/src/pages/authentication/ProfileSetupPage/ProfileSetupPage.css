@@ -1,0 +1,516 @@
+/* ProfileSetupPage.css */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f4f6f8;
+    /* Light grey background for the page */
+    color: #333;
+}
+
+.profile-setup-page {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    padding-bottom: 100px;
+    /* Added to prevent overlap with fixed footer */
+}
+
+.profile-setup-container {
+    background-color: white;
+    padding: 2rem 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 900px;
+    /* Increased max-width for better spacing */
+    display: flex;
+    flex-direction: column;
+}
+
+.validation-error {
+    color: #c53030;
+    margin: 0.5rem 0 1rem 0;
+    font-size: 0.8rem;
+    font-weight: normal;
+    text-align: left;
+}
+
+.validation-error p {
+    margin: 0 0 0.5rem 0;
+}
+
+.validation-error ul {
+    margin: 0;
+    padding-left: 1.5rem;
+    /* Indent the list items */
+}
+
+.validation-error-field {
+    color: #c53030;
+    /* Standard error red */
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.form-control.is-invalid {
+    border-color: #c53030;
+    box-shadow: 0 0 0 0.2rem rgba(197, 48, 48, 0.25);
+}
+
+.form-control-react-select.is-invalid .react-select__control {
+    border-color: #c53030;
+    box-shadow: 0 0 0 0.2rem rgba(197, 48, 48, 0.25);
+}
+
+/* Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 1.5rem;
+}
+
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    /* Theme color */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    /* For initials */
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    position: relative;
+    /* To contain profile pic preview */
+}
+
+.profile-pic-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-upload-trigger {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #E0E0E0;
+    border-radius: 50%;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #B0B0B0;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.avatar-upload-trigger .material-symbols-outlined {
+    font-size: 18px;
+    /* Adjusted size based on reference */
+    color: black;
+    font-variation-settings: 'FILL' 1;
+    display: block;
+    line-height: 1;
+}
+
+.upload-text-button {
+    background: none;
+    border: none;
+    color: var(--ui-deep-space-blue-800, #003A6C);
+    cursor: pointer;
+    font-size: 0.8rem;
+    /* Slightly smaller font size for the two lines */
+    padding: 0.25rem 0;
+    /* Adjust padding if needed */
+    display: flex;
+    /* To allow flex-direction */
+    flex-direction: column;
+    /* Stack spans vertically */
+    align-items: center;
+    /* Center text */
+    line-height: 1.2;
+    /* Adjust line height for the two lines */
+}
+
+.upload-text-button span {
+    display: block;
+    /* Ensure spans take full width for centering */
+}
+
+.upload-text-button:hover {
+    text-decoration: underline;
+}
+
+.user-details h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.user-details p {
+    margin: 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Form Section */
+.profile-form-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.required-text {
+    font-size: 0.875rem;
+    color: #777;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label,
+label.radio-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Specific style for the "Personnel Type *" label to apply always */
+.personnel-type-group .form-label {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    /* Adjusted padding */
+    font-size: 1rem;
+    /* border: 1px solid #ccc; */
+    /* Removed original border */
+    border: none;
+    border-bottom: 1px solid #333;
+    /* Bottom border only, black */
+    border-radius: 0;
+    /* No border radius */
+    box-sizing: border-box;
+    background-color: transparent;
+    /* Changed from #f0f0f0 */
+}
+
+.form-control:focus {
+    outline: none;
+    /* Remove default focus outline */
+    border-bottom-color: var(--ui-deep-space-blue-800, #003A6C);
+    /* Theme color on focus */
+    background-color: #e9ecef;
+    /* Slightly different grey on focus */
+}
+
+.form-control.select-control {
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    /* Arrow color to #333 */
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: .65em auto;
+    padding-right: 2.5rem;
+    /* Make space for arrow */
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    background-color: white;
+    /* White background */
+    border: 1px solid #aaa;
+    /* Darker gray border */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    /* Stronger gray border shadow */
+    border-radius: 4px;
+    /* Optional: adds rounded corners */
+}
+
+.form-control.select-control:focus {
+    border-color: var(--ui-deep-space-blue-800, #003A6C);
+    /* Theme color for border on focus */
+    box-shadow: 0 0 0 0.2rem rgba(0, 58, 108, 0.25);
+    /* Focus shadow */
+}
+
+.form-group small {
+    display: block;
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 0.3rem;
+}
+
+.personnel-type-group .radio-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-left: 0.75rem;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    /* Override general label weight */
+    margin-bottom: 0;
+    /* Override general label margin */
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.form-row>.form-group {
+    flex: 1;
+    /* Each group in a row takes equal width */
+}
+
+/* Footer Buttons */
+.profile-setup-footer {
+    display: flex;
+    justify-content: center;
+    /* Changed from flex-end */
+    align-items: center;
+    /* Added for vertical alignment */
+    padding: 1rem 2rem;
+    /* Adjusted padding for the bar */
+    border-top: 1px solid #e0e0e0;
+    margin-top: 0;
+    /* Removed margin-top */
+    position: fixed;
+    /* Made footer fixed */
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #ffffff;
+    /* Added background for the bar */
+    box-sizing: border-box;
+    /* Added for consistent sizing */
+    gap: 1rem;
+    /* Added for spacing between buttons */
+    z-index: 1000;
+    /* Ensure it's on top */
+}
+
+.profile-setup-footer .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.profile-setup-footer .btn-primary.next-btn {
+    background-color: #B0B8C0;
+    /* Greyish color like reference */
+    color: #333333;
+    /* Dark text */
+    border: 1px solid #B0B8C0;
+    /* border-radius: 2rem; */
+    /* Pill shape - REMOVED to revert to initial */
+    margin-right: 0;
+    /* Removed margin-right, using gap on parent */
+    font-weight: 500;
+    min-width: 320px;
+    /* UPDATED specific min-width */
+}
+
+/* Style for the Next button when the form is valid */
+.profile-setup-footer .btn-primary.next-btn.form-valid {
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    border-color: var(--ui-deep-space-blue-800, #003A6C);
+    color: white;
+}
+
+.profile-setup-footer .btn-primary.next-btn.form-valid:hover {
+    background-color: #98A0A8;
+    /* Match RegisterPage: Darker shade for hover (grey) */
+    border-color: #98A0A8;
+    /* Match RegisterPage */
+    color: #ffffff;
+    /* Text color should remain white on hover */
+}
+
+/* Disabled state for the Next button (when form is not valid) */
+.profile-setup-footer .btn-primary.next-btn:disabled,
+.profile-setup-footer .btn-primary.next-btn:disabled:hover {
+    background-color: #B0B8C0;
+    /* Default greyish color */
+    border-color: #B0B8C0;
+    color: #6c757d;
+    /* Muted text color */
+    cursor: not-allowed;
+}
+
+.profile-setup-footer .btn-primary.next-btn:hover {
+    background-color: #98A0A8;
+    border-color: #98A0A8;
+    color: #333333;
+}
+
+.profile-setup-footer .btn-secondary.cancel-btn-profile {
+    background-color: white;
+    color: #333;
+    border: 1px solid #333;
+    /* Dark border */
+    /* border-radius: 2rem; */
+    /* Pill shape - REMOVED to revert to initial */
+    font-weight: 500;
+    min-width: 320px;
+    /* UPDATED specific min-width */
+}
+
+.profile-setup-footer .btn-secondary.cancel-btn-profile:hover {
+    background-color: #e2e6ea;
+    border-color: #dae0e5;
+}
+
+.profile-setup-footer .btn-primary.next-step-btn {
+    background-color: var(--ui-deep-space-blue-800, #003A6C);
+    color: white;
+    border: 1px solid var(--ui-deep-space-blue-800, #003A6C);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    min-width: 320px;
+}
+
+.profile-setup-footer .btn-primary.next-step-btn.form-valid:hover {
+    background-color: #002c52;
+    border-color: #002c52;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: row;
+        /* Keep as row for mobile */
+        align-items: center;
+        /* Vertically align avatar section and user details */
+        gap: 1rem;
+        /* Adjust gap between avatar and text */
+    }
+
+    .avatar-section {
+        margin-right: 1rem;
+        /* Keep or adjust space to the right of avatar block */
+        margin-bottom: 0;
+        /* Remove bottom margin if previously set for full stacking */
+    }
+
+    .user-details {
+        text-align: left;
+        /* Ensure user name and email are left-aligned */
+    }
+
+    .user-details h2 {
+        font-size: 1.25rem;
+        /* Adjusted for mobile */
+        margin-bottom: 0.1rem;
+        /* Tighter spacing */
+    }
+
+    .user-details p {
+        font-size: 0.8rem;
+        /* Adjusted for mobile */
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+        /* Remove gap, manage with form-group margin */
+    }
+
+    /* The .personnel-type-group .form-label specific margin is now in base styles */
+    /* So, no need to repeat it here unless mobile needs a *different* margin */
+
+    .personnel-type-group .radio-group {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: space-between;
+    }
+
+    .personnel-type-group .radio-group .radio-label {
+        flex-basis: calc(50% - 0.5rem);
+        margin-bottom: 0.75rem;
+    }
+
+    .profile-setup-footer {
+        flex-direction: column;
+        /* Stack footer buttons */
+        gap: 0.75rem;
+        /* Space between stacked buttons */
+    }
+
+    .profile-setup-footer .btn {
+        width: 100%;
+        /* Make buttons full width */
+    }
+}
+
+/* Further adjustments for very small screens if necessary */
+@media (max-width: 480px) {
+    .profile-setup-container {
+        padding: 1.5rem;
+        /* Reduce padding for very small screens */
+    }
+
+    .avatar-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+
+    .user-details h2 {
+        font-size: 1.5rem;
+    }
+
+    .user-details p {
+        font-size: 0.9rem;
+    }
+
+    .profile-form-section h3 {
+        font-size: 1.3rem;
+    }
+
+    .form-group label,
+    label.radio-label,
+    .form-control {
+        font-size: 0.9rem;
+    }
+
+    .form-control-react-select .react-select__control,
+    .form-control-react-select .react-select__menu {
+        font-size: 0.9rem;
+        /* Adjust react-select font size too */
+    }
+}
